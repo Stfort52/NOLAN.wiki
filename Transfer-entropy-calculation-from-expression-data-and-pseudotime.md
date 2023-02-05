@@ -1,6 +1,10 @@
-# Transfer entropy calculation from expression data and pseudotime
+# Transfer entropy calculation
 
 ## prepare the example data
+NOLAN respects the original TENET's data format, so you can use whatever data you've been using for TENET in NOLAN too. 
+The TENET's expression matrix is in the format same as the [wishbone](https://github.com/dpeerlab/wishbone) package.
+
+This is the example expression data that we are going to use. 
 ```sh 
 $ cat expr.csv
 ,GENE_A,GENE_B,GENE_C
@@ -18,7 +22,12 @@ cell_k,0.0,0.2,0.3
 cell_l,0.0,0.0,0.2
 cell_m,0.0,0.0,0.1
 cell_n,0.0,0.0,0.0
+```
 
+The trajectory data is just a newline-delimited text file with timepoints on each line. The N time points must be in the same order as the N cells of the expression file. The trajectory can be a real timestamp, or a pseudotime from tools like wishbone or [monocle3](https://github.com/cole-trapnell-lab/monocle3).
+
+This is the sample trajectory data that we are going to use.
+```sh
 $ cat traj.tsv
 0.0
 0.1
@@ -36,11 +45,12 @@ $ cat traj.tsv
 1.3
 ```
 
+TENET also needs a cell select file, which contains N boolean values deciding whether to use the cell or not for the analysis.
+However, in this tutorial, we don't need one as we'll use every single cells in the data.
 
 ## Load the libraries
 ```py
 from NOLAN import *
-import pandas as pd
 ```
 
 ## Read the expression and pseudotime data
@@ -48,6 +58,8 @@ import pandas as pd
 expr, cells, genes = parseGenes('expr.csv')
 traj = parseTrajectory('traj.tsv')
 mask = [1] * len(cells) # we use all cells, so we don't have a mask file.
+# alternatively, use the code below if you have one.
+# mask = parseCellSelect('select.tsv')
 print(expr)
 ```
 
@@ -112,6 +124,8 @@ print(trimmed)
 1  GENE_A     0.761549  GENE_B  1.190132  0.116997  0.350992
 5  GENE_B     0.761549  GENE_C  1.190132  0.116997  0.350992
 ```
+
+# Check Integrity
 
 ## Compare the results with the original TENET
 ```sh
