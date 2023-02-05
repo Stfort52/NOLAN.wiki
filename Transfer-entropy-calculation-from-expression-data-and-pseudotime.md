@@ -99,7 +99,7 @@ GENE_C  0.607703  0.511925         0
 
 ## Seralize and filter the TE matrix into a GRN
 Now, we'll prepare the TE matrix for downstream analysis with `reconstructNet()`.
-The `alpha` parameter controls the false positive correction step. Consult the [statsmodels](https://www.statsmodels.org/0.8.0/generated/statsmodels.sandbox.stats.multicomp.multipletests.html) package for the meaning of this.
+The `alpha` parameter controls the false positive correction step. Consult the `statsmodels` package for the meaning of this.
 ```py
 grn = reconstructNet(network, alpha=0.05)
 print(grn)
