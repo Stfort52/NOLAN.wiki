@@ -54,6 +54,7 @@ from NOLAN import *
 ```
 
 ## Read the expression and pseudotime data
+We'll use these `parse*` functions which are designed to read TENET formatted data into a pandas dataframe.
 ```py
 expr, cells, genes = parseGenes('expr.csv')
 traj = parseTrajectory('traj.tsv')
@@ -62,7 +63,7 @@ mask = [1] * len(cells) # we use all cells, so we don't have a mask file.
 # mask = parseCellSelect('select.tsv')
 print(expr)
 ```
-
+Check the results.
 ```
             GENE_A  GENE_B  GENE_C
 Unnamed: 0                        
@@ -83,11 +84,12 @@ cell_n         0.0     0.0     0.0
 ```
 
 ## Calculate Transfer Entropy matrix from the expression data and trajectory
+Now, we'll use the function `inferNetwork()` to calculate the Transfer Entropy matrix from the data. 
 ```py
 network = inferNetwork(expr, genes, traj, mask)
 print(network)
 ```
-
+The result is a matrix, with transfer entropy values from rows to columns. For example, the transfer entropy value from `GENE_A` to `GENE_B` is `0.761549`.
 ```
           GENE_A    GENE_B    GENE_C
 GENE_A         0  0.761549  0.453857
@@ -96,12 +98,13 @@ GENE_C  0.607703  0.511925         0
 ```
 
 ## Seralize and filter the TE matrix into a GRN
-
+Now, we'll prepare the TE matrix for downstream analysis with `reconstructNet()`.
+The `alpha` parameter controls the false positive correction step. Consult the [statsmodels](https://www.statsmodels.org/0.8.0/generated/statsmodels.sandbox.stats.multicomp.multipletests.html) package for the meaning of this.
 ```py
 grn = reconstructNet(network, alpha=0.05)
 print(grn)
 ```
-
+Check the results.
 ```
    source relationship  target     tstat      pval  adj_pval
 1  GENE_A     0.761549  GENE_B  1.190132  0.116997  0.350992
@@ -113,8 +116,13 @@ print(grn)
 ```
 
 ## Trim indirect edges from the grn
+One of the TENET's key features is that it removes indirect edges along multiple genes.
+We can do this by using the function `trimIndirect()`.
+The `threshold` parameter determines the sensitivity of indirect edge detection. 
+Positive values will cause more edges to be considered indirect.
+Negative values will cause less edges to be considered indirect.
 ```py
-trimmed = trimIndirect(grn)
+trimmed = trimIndirect(grn, threshold=0)
 print(trimmed)
 ```
 
