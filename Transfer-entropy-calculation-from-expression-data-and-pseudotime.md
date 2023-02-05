@@ -85,8 +85,9 @@ cell_n         0.0     0.0     0.0
 
 ## Calculate Transfer Entropy matrix from the expression data and trajectory
 Now, we'll use the function `inferNetwork()` to calculate the Transfer Entropy matrix from the data. 
+Consult the original TENET paper for the meaning of `histLen`. 
 ```py
-network = inferNetwork(expr, genes, traj, mask)
+network = inferNetwork(expr, genes, traj, mask, histLen=1, workers=1)
 print(network)
 ```
 The result is a matrix, with transfer entropy values from rows to columns. For example, the transfer entropy value from `GENE_A` to `GENE_B` is `0.761549`.
@@ -96,6 +97,7 @@ GENE_A         0  0.761549  0.453857
 GENE_B  0.549634         0  0.761549
 GENE_C  0.607703  0.511925         0
 ```
+If your data is large, you can use some parallism with the `workers` parameter. 
 
 ## Seralize and filter the TE matrix into a GRN
 Now, we'll prepare the TE matrix for downstream analysis with `reconstructNet()`.
