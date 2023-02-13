@@ -99,7 +99,7 @@ GENE_C  0.607703  0.511925         0
 ```
 If your data is large, you can use some parallism with the `workers` parameter. 
 
-## Seralize and filter the TE matrix into a GRN
+## Serialize and filter the TE matrix into a GRN
 Now, we'll prepare the TE matrix for downstream analysis with `reconstructNet()`.
 The `alpha` parameter controls the false positive correction step. Consult the `statsmodels` package for the meaning of this.
 ```py
